@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Musubi Golf — Golf Courses Rated on a 0–4 Musubi Scale</title>
+<meta name="description" content="Musubi Golf rates golf courses on a 0–4 musubi scale. Find the courses with the best spam musubi on the turn.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!-- Shared cartoon musubi artwork -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="gSpam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0aa"/><stop offset="1" stop-color="#f27d82"/></linearGradient>
+    <linearGradient id="gNori" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b5247"/><stop offset="1" stop-color="#1e2b25"/></linearGradient>
+    <linearGradient id="gRice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#f3ead8"/></linearGradient>
+
+    <!-- Happy musubi -->
+    <symbol id="musubi" viewBox="0 0 64 64">
+      <ellipse cx="32" cy="61" rx="23" ry="2.6" fill="#26362f" opacity=".12"/>
+      <rect x="8" y="26" width="48" height="33" rx="11" fill="url(#gRice)" stroke="#e3d5bb" stroke-width="1.6"/>
+      <path d="M12 52h4M48 51h4M13 45h3M48 44h3M12 38h3M50 38h2" stroke="#e3d5bb" stroke-width="1.6" stroke-linecap="round"/>
+      <rect x="3" y="9" width="58" height="25" rx="11" fill="url(#gSpam)" stroke="#e46a73" stroke-width="1.6"/>
+      <path d="M11 15q5-3 11-2.4" stroke="#fff" stroke-width="2.6" stroke-linecap="round" fill="none" opacity=".75"/>
+      <circle cx="52" cy="28" r="1.4" fill="#e46a73" opacity=".6"/><circle cx="12" cy="28" r="1.4" fill="#e46a73" opacity=".6"/>
+      <rect x="22" y="5" width="20" height="55" rx="5" fill="url(#gNori)"/>
+      <path d="M25 9v47" stroke="#5b7a6b" stroke-width="1.4" stroke-linecap="round" opacity=".55"/>
+      <circle cx="27.6" cy="39" r="3.3" fill="#fff"/><circle cx="36.4" cy="39" r="3.3" fill="#fff"/>
+      <circle cx="28.3" cy="39.6" r="1.8" fill="#26362f"/><circle cx="37.1" cy="39.6" r="1.8" fill="#26362f"/>
+      <circle cx="29" cy="38.6" r=".7" fill="#fff"/><circle cx="37.8" cy="38.6" r=".7" fill="#fff"/>
+      <path d="M28.5 45.5q3.5 3.8 7 0" stroke="#ffb3b8" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="23.2" cy="44" rx="2.6" ry="1.6" fill="#ff9aa2" opacity=".85"/><ellipse cx="40.8" cy="44" rx="2.6" ry="1.6" fill="#ff9aa2" opacity=".85"/>
+    </symbol>
+
+    <!-- Empty slot (dimmed outline) -->
+    <symbol id="musubi-ghost" viewBox="0 0 64 64">
+      <rect x="8" y="26" width="48" height="33" rx="11" fill="#f3efe6" stroke="#d6cdbb" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <rect x="3" y="9" width="58" height="25" rx="11" fill="#f6ece8" stroke="#d6cdbb" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <rect x="22" y="5" width="20" height="55" rx="5" fill="#e4ded1" stroke="#d6cdbb" stroke-width="1.6" stroke-dasharray="3 3"/>
+    </symbol>
+
+    <!-- Zero musubi: sad empty-slot musubi -->
+    <symbol id="musubi-sad" viewBox="0 0 64 64">
+      <rect x="8" y="26" width="48" height="33" rx="11" fill="#f3efe6" stroke="#c9bfa8" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <rect x="3" y="9" width="58" height="25" rx="11" fill="#f6ece8" stroke="#c9bfa8" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <rect x="22" y="5" width="20" height="55" rx="5" fill="#d9d2c2" stroke="#c9bfa8" stroke-width="1.6" stroke-dasharray="3 3"/>
+      <path d="M25 37l4 4M29 37l-4 4M35 37l4 4M39 37l-4 4" stroke="#8a7f69" stroke-width="2" stroke-linecap="round"/>
+      <path d="M28.5 49q3.5-3.6 7 0" stroke="#8a7f69" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M44 24q3 5 0 8q-3-3 0-8z" fill="#8fd0f0"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Musubi Golf home"><svg aria-hidden="true"><use href="#musubi"/></svg>Musubi Golf</a>
+    <nav aria-label="Main"><a href="#scale">The Scale</a><a href="#courses">Courses</a><a href="#shop">Pro Shop</a></nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-row" id="heroRow" aria-hidden="true"></div>
+      <h1>Golf courses, rated by <span>musubi</span>.</h1>
+      <p class="lead">Every course gets 0 to 4 cartoon musubi, based on how good the musubi is when you make the turn. More musubi, better snack.</p>
+      <a class="cta" href="#courses">Browse the rankings</a>
+    </div>
+  </div>
+
+  <section id="scale" aria-labelledby="scaleTitle">
+    <div class="wrap">
+      <h2 id="scaleTitle">The 0–4 Musubi Scale</h2>
+      <p class="sub">One simple rule: the better the musubi, the more of them a course earns.</p>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <section id="courses" aria-labelledby="coursesTitle">
+    <div class="wrap">
+      <h2 id="coursesTitle">Course Rankings</h2>
+      <span class="badge-example">Starter Rankings — Example Ratings</span>
+      <p class="sub">These starter courses and ratings are examples only, placeholders until real Musubi Golf ratings are added. They are not real reviews or claims about any course.</p>
+
+      <div class="controls">
+        <div class="controls-top">
+          <div class="field">
+            <label for="q">Search course or location</label>
+            <input id="q" type="search" placeholder="Try “Hawaii” or “Pebble”" autocomplete="off">
+          </div>
+          <div class="field" style="max-width:260px">
+            <label for="sort">Sort by</label>
+            <select id="sort">
+              <option value="rating-desc">Musubi rating: high to low</option>
+              <option value="rating-asc">Musubi rating: low to high</option>
+              <option value="name-asc">Course name: A to Z</option>
+              <option value="loc-asc">Location: A to Z</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="field"><span style="font-weight:800;font-size:.85rem;color:var(--nori2)" id="filterLbl">Filter by musubi rating</span></div>
+          <div class="chips" id="chips" role="group" aria-labelledby="filterLbl" style="margin-top:6px"></div>
+        </div>
+        <div class="count" id="count" role="status" aria-live="polite"></div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+      <div class="empty" id="empty" hidden>
+        <svg aria-hidden="true"><use href="#musubi-sad"/></svg>
+        <p><strong>No courses match.</strong><br>Try clearing the search or picking “All”.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="shop" aria-labelledby="shopTitle">
+    <div class="wrap">
+      <div class="shop">
+        <span class="pill">COMING SOON</span>
+        <h2 id="shopTitle">Pro Shop — Coming Soon</h2>
+        <p>Golf apparel and original Musubi Golf gear coming soon.</p>
+        <p>Cute musubi on the course, and on your back.</p>
+        <div class="shop-items" aria-hidden="true">
+          <div class="shop-item"><span>👕</span>Golf apparel</div>
+          <div class="shop-item"><span>🧢</span>Hats</div>
+          <div class="shop-item"><span>⛳</span>Original gear</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">© <span id="yr"></span> Musubi Golf · Ratings are for fun. Example ratings are placeholders.</div></footer>
+
+<script src="courses.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
